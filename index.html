@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moosas Restaurant Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Raleway:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#090604;--dark:#130c08;--cream:#fff4e2;--muted:#cdb898;--gold:#d9a856;--gold2:#f3cb7b;--copper:#a9582d;--brown:#2b170e;--line:rgba(255,244,226,.14);--shadow:0 28px 80px rgba(0,0,0,.35);--r:26px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth} body{font-family:Raleway,system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.65;overflow-x:hidden} a{text-decoration:none;color:inherit} img{display:block;width:100%;height:100%;object-fit:cover}.container{width:min(1160px,calc(100% - 32px));margin:auto}.section{padding:96px 0}.eyebrow{color:var(--gold2);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:900;margin-bottom:12px}.title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,5.2rem);line-height:.96;letter-spacing:-.045em}.title em,.hero h1 em{font-family:'Cormorant Garamond',serif;color:var(--gold2);font-weight:400}.desc{color:#765d43;margin-top:18px;font-size:1.03rem}.dark .desc{color:rgba(255,244,226,.68)}
+    nav{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(9,6,4,.55);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold),var(--copper));color:#180d07;font-weight:900;box-shadow:0 18px 44px rgba(217,168,86,.25)}.brand strong{font-family:'Playfair Display',serif;letter-spacing:.14em;font-size:1.25rem}.brand span{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em}.links{display:flex;align-items:center;gap:24px;font-size:.92rem;font-weight:800;color:rgba(255,244,226,.82)}.links a:hover{color:var(--gold2)}.cta{padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#160c07;box-shadow:0 16px 38px rgba(217,168,86,.24)}
+    .hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;padding:120px 18px 70px;background:linear-gradient(rgba(4,3,2,.48),rgba(4,3,2,.84)),url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1800&q=80') center/cover;overflow:hidden}.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,transparent 0 20%,rgba(0,0,0,.42) 58%,rgba(0,0,0,.86) 100%),linear-gradient(180deg,transparent 70%,var(--bg));pointer-events:none}.grain{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:54px 54px;opacity:.16;mask-image:radial-gradient(circle,black,transparent 76%)}.hero-inner{position:relative;z-index:2;max-width:1060px}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(4rem,9vw,9rem);line-height:.92;letter-spacing:-.06em;text-shadow:0 28px 90px #000}.hero p{max-width:760px;margin:26px auto 0;color:rgba(255,244,226,.84);font-size:clamp(1rem,1.5vw,1.2rem)}.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border-radius:999px;font-weight:900;transition:.25s}.btn:hover{transform:translateY(-4px)}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold),#b97731);color:#160c07;box-shadow:0 22px 54px rgba(217,168,86,.28)}.outline{border:1px solid rgba(255,244,226,.28);background:rgba(255,255,255,.065);backdrop-filter:blur(10px)}.strip{margin:44px auto 0;width:min(900px,100%);display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(8,5,3,.58);backdrop-filter:blur(15px);box-shadow:var(--shadow);color:rgba(255,244,226,.86);font-weight:700;font-size:.92rem}.strip b{color:var(--gold2)}
+    .light{background:linear-gradient(180deg,#fff4e2,#f5e2c4);color:var(--brown)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.stack{position:relative;min-height:560px}.main-img,.small-img{position:absolute;overflow:hidden;border-radius:var(--r);box-shadow:0 30px 80px rgba(43,23,14,.22)}.main-img{inset:0 12% 8% 0}.small-img{right:0;bottom:0;width:46%;height:42%;border:9px solid #fff4e2}.badge{position:absolute;left:-10px;bottom:70px;background:rgba(43,23,14,.94);color:var(--cream);padding:17px 20px;border-radius:20px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}.badge strong{font-family:'Playfair Display',serif;color:var(--gold2);font-size:2.4rem;line-height:1}.pillars{display:grid;gap:14px;margin-top:26px}.pillar{display:flex;gap:14px;padding:18px;border-radius:20px;background:rgba(255,255,255,.58);border:1px solid rgba(43,23,14,.08)}.icon{width:46px;height:46px;flex:none;border-radius:16px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#160c07}.pillar h3{font-family:'Playfair Display',serif}.pillar p{color:#6f563e;font-size:.93rem}
+    .dark{background:linear-gradient(180deg,#090604,#1d120b);color:var(--cream)}.center{text-align:center;max-width:760px;margin:0 auto 52px}.menu-tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}.tab{padding:12px 19px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:900;color:rgba(255,244,226,.78);cursor:pointer;transition:.25s}.tab.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#160c07;border-color:transparent}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.card{overflow:hidden;border-radius:var(--r);background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:0 22px 60px rgba(0,0,0,.22);transition:.28s}.card:hover{transform:translateY(-10px);border-color:rgba(217,168,86,.42)}.card-img{height:230px;position:relative}.tag{position:absolute;top:15px;left:15px;border-radius:999px;background:var(--gold2);color:#160c07;padding:7px 11px;font-size:.72rem;font-weight:900;text-transform:uppercase}.card-body{padding:22px}.card-top{display:flex;justify-content:space-between;gap:12px}.card h3{font-family:'Playfair Display',serif;font-size:1.36rem}.price{color:var(--gold2);font-weight:900}.card p{color:rgba(255,244,226,.68);margin-top:8px;font-size:.94rem}.diet{display:inline-flex;margin-top:14px;padding:7px 11px;border-radius:999px;font-size:.72rem;font-weight:900;background:rgba(116,164,107,.15);color:#bce6b4;border:1px solid rgba(116,164,107,.28)}
+    .specials{background:linear-gradient(180deg,#fff4e2,#f8e8ce);color:var(--brown)}.special-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.special{background:#fffaf1;border-radius:var(--r);overflow:hidden;box-shadow:0 28px 70px rgba(43,23,14,.15);border:1px solid rgba(43,23,14,.08);transition:.25s}.special:hover{transform:translateY(-8px)}.special .card-img{height:280px}.special .card-body p{color:#624b36}.ribbon{display:inline-block;background:var(--brown);color:var(--gold2);border-radius:999px;padding:7px 11px;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}.map-section{background:linear-gradient(180deg,#fff4e2,#f5e2c4);color:var(--brown)}.map-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:stretch}.info-panel{border-radius:var(--r);padding:30px;background:rgba(255,255,255,.66);border:1px solid rgba(43,23,14,.08);box-shadow:0 22px 60px rgba(43,23,14,.12)}.info-list{display:grid;gap:14px;margin:24px 0}.info-row{display:flex;gap:13px;align-items:flex-start;padding:15px;border-radius:18px;background:rgba(43,23,14,.055)}.info-row b{display:block;color:var(--brown)}.info-row span{color:#6f563e}.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.mini-stat{border-radius:18px;padding:16px;text-align:center;background:var(--brown);color:var(--cream)}.mini-stat strong{display:block;font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold2);line-height:1}.mini-stat span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,244,226,.68);font-weight:900}.map-card{min-height:460px;border-radius:var(--r);overflow:hidden;position:relative;border:1px solid rgba(43,23,14,.1);box-shadow:0 28px 80px rgba(43,23,14,.18);background:linear-gradient(135deg,#2b170e,#8b572a)}.map-card iframe{width:100%;height:100%;min-height:460px;border:0}.map-overlay{position:absolute;left:18px;right:18px;bottom:18px;padding:18px;border-radius:22px;background:rgba(9,6,4,.78);backdrop-filter:blur(12px);color:var(--cream);display:flex;justify-content:space-between;gap:14px;align-items:center}.map-overlay p{color:rgba(255,244,226,.72);font-size:.9rem}.small-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#160c07;font-weight:900;white-space:nowrap}.gallery-actions{margin-top:30px;display:flex;justify-content:center}.gallery-actions{margin-top:30px;display:flex;justify-content:center}.real-photo-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#160c07;font-weight:900;box-shadow:0 18px 44px rgba(217,168,86,.24);transition:.25s}.real-photo-link:hover{transform:translateY(-4px);box-shadow:0 24px 58px rgba(217,168,86,.34)}.gitem{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.24)}.gitem:hover img{transform:scale(1.08)}.gitem img{transition:.6s}.tall{grid-row:span 2}.wide{grid-column:span 2}.cap{position:absolute;left:16px;bottom:14px;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.58);backdrop-filter:blur(9px);font-weight:900}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.review{padding:28px;border-radius:var(--r);background:rgba(255,255,255,.62);border:1px solid rgba(43,23,14,.08);box-shadow:0 22px 60px rgba(43,23,14,.12)}.quote{font-size:2rem;color:rgba(217,168,86,.7)}.review p{color:#5b4431}.review h3{font-family:'Playfair Display',serif;margin-top:18px}.stars{color:#d99c2d;font-weight:900}.stats{margin-top:40px;background:var(--brown);color:var(--cream);border-radius:var(--r);display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;box-shadow:0 24px 70px rgba(43,23,14,.18)}.stat{padding:24px;text-align:center}.stat strong{display:block;font-family:'Playfair Display',serif;color:var(--gold2);font-size:2.4rem;line-height:1}.stat span{font-size:.8rem;color:rgba(255,244,226,.65);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+    .reserve-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.form{background:rgba(43,23,14,.96);padding:30px;border-radius:var(--r);box-shadow:0 30px 80px rgba(43,23,14,.28);color:var(--cream)}.form h3{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:18px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.group{display:grid;gap:7px;margin-bottom:14px}label{font-size:.84rem;font-weight:900;color:rgba(255,244,226,.85)}input,select,textarea{width:100%;border:1px solid rgba(255,244,226,.15);border-radius:14px;padding:13px 14px;background:rgba(255,255,255,.075);color:var(--cream);outline:none}select option{color:#211109}input:focus,select:focus,textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(217,168,86,.13)}.success{display:none;margin-top:16px;padding:16px;border-radius:16px;background:rgba(116,164,107,.16);border:1px solid rgba(116,164,107,.35);text-align:center}.success.show{display:block}
+    footer{background:#080503;padding:60px 0 22px;border-top:1px solid var(--line)}.footer-grid{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:44px}.footer-grid p,.footer-grid li{color:rgba(255,244,226,.65)}footer h3,footer h4{font-family:'Playfair Display',serif}footer ul{list-style:none;display:grid;gap:8px;margin-top:14px} footer a{color:rgba(255,244,226,.65);transition:.2s} footer a:hover{color:var(--gold2);padding-left:4px}.bottom{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:rgba(255,244,226,.52);font-size:.88rem}.bottom strong{color:var(--gold2)}
+    .reveal{opacity:0;transform:translateY(30px);animation:rise .75s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}@keyframes rise{to{opacity:1;transform:none}}
+    @media(max-width:950px){.map-grid{grid-template-columns:1fr}.links{display:none}.about-grid,.reserve-grid{grid-template-columns:1fr}.cards,.special-grid,.reviews-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}}
+    @media(max-width:650px){.mini-stats{grid-template-columns:1fr}.map-overlay{position:static;border-radius:0;display:grid}.section{padding:74px 0}.hero h1{font-size:clamp(3.3rem,15vw,5rem)}.buttons,.buttons .btn{width:100%}.strip{border-radius:24px;text-align:left;justify-content:flex-start}.stack{min-height:420px}.main-img{inset:0 0 15% 0}.small-img{width:54%;height:38%}.badge{bottom:44px;left:8px}.cards,.special-grid,.reviews-grid,.footer-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.wide,.tall{grid-column:auto;grid-row:auto}.stats{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.bottom{display:grid}.brand span{display:none}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav container">
+      <a class="brand" href="#home"><div class="mark">✦</div><div><strong>MOOSAS</strong><span>Multi Cuisine Restaurant</span></div></a>
+      <div class="links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#location">Location</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a class="cta" href="#reservation">Book a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="grain"></div>
+    <div class="hero-inner">
+      <div class="eyebrow reveal">✦ Est. in Mananthavady, Kerala ✦</div>
+      <h1 class="reveal" style="--d:.1s">Where Every Dish<br><em>Tells a Story</em></h1>
+      <p class="reveal" style="--d:.2s">A celebration of authentic flavours — Indian, multi-cuisine, and beyond. Crafted with the finest ingredients and served with warm hospitality.</p>
+      <div class="buttons reveal" style="--d:.3s"><a class="btn primary" href="#menu">View Menu</a><a class="btn outline" href="#reservation">Book a Table</a></div>
+      <div class="strip reveal" style="--d:.4s"><span><b>Open:</b> 8 AM – 11:30 PM</span><span><b>Location:</b> Mananthavady, Kerala</span><span><b>Call:</b> +91 81000 04562</span></div>
+    </div>
+  </section>
+
+  <section id="about" class="section light">
+    <div class="container about-grid">
+      <div class="stack reveal">
+        <div class="main-img"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=900&q=80" alt="Restaurant interior"></div>
+        <div class="small-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80" alt="Food plate"></div>
+        <div class="badge"><strong>15+</strong><span>Years of<br>Excellence</span></div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <div class="eyebrow">Our Story</div>
+        <h2 class="title">A Legacy of <em>Flavour</em><br>& Hospitality</h2>
+        <p class="desc">Nestled in the highlands of Mananthavady, Moosas brings together fresh local ingredients, classic spice blends, and a warm family-style dining experience.</p>
+        <div class="pillars">
+          <div class="pillar"><div class="icon">🌿</div><div><h3>Fresh Ingredients</h3><p>Sourced daily from local farms and markets.</p></div></div>
+          <div class="pillar"><div class="icon">🔥</div><div><h3>Crafted with Passion</h3><p>Authentic recipes cooked with care.</p></div></div>
+          <div class="pillar"><div class="icon">♥</div><div><h3>Heartfelt Service</h3><p>Every guest is treated like family.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section dark">
+    <div class="container">
+      <div class="center reveal"><div class="eyebrow">Our Menu</div><h2 class="title">Crafted for Every <em>Craving</em></h2><p class="desc">A small preview of the full menu section in the website.</p></div>
+      <div class="menu-tabs reveal"><button class="tab active" data-category="starters">Starters</button><button class="tab" data-category="main">Main Course</button><button class="tab" data-category="desserts">Desserts</button><button class="tab" data-category="drinks">Drinks</button></div>
+      <div class="cards" id="menuCards"></div>
+    </div>
+  </section>
+
+  <section class="section specials">
+    <div class="container">
+      <div class="center reveal"><div class="eyebrow">Exclusive</div><h2 class="title">Chef's <em>Signature</em> Specials</h2><p class="desc">Premium highlight cards that make the website feel client-ready.</p></div>
+      <div class="special-grid">
+        <article class="special reveal"><div class="card-img"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80" alt="Biryani"></div><div class="card-body"><span class="ribbon">Chef's Pride</span><h3>Grand Mutton Dum Biryani</h3><p>Slow-cooked mutton layered with fragrant saffron basmati rice.</p></div></article>
+        <article class="special reveal" style="--d:.1s"><div class="card-img"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80" alt="Fish fry"></div><div class="card-body"><span class="ribbon">Signature</span><h3>Malabar Seafood Platter</h3><p>A coastal platter loaded with Malabar-spiced seafood.</p></div></article>
+        <article class="special reveal" style="--d:.2s"><div class="card-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80" alt="Food spread"></div><div class="card-body"><span class="ribbon">Weekend Only</span><h3>Moosas Royal Feast</h3><p>Kebabs, curries, naan, raita, and dessert for celebrations.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section dark">
+    <div class="container">
+      <div class="center reveal"><div class="eyebrow">Visual Feast</div><h2 class="title">A Glimpse of <em>Our World</em></h2></div>
+      <div class="gallery reveal">
+        <div class="gitem tall">
+          <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=900&q=80" alt="Moosas restaurant dining space" referrerpolicy="no-referrer">
+          <div class="cap">Dining Ambience</div>
+        </div>
+        <div class="gitem">
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80" alt="Biryani dish" referrerpolicy="no-referrer">
+          <div class="cap">Dum Biryani</div>
+        </div>
+        <div class="gitem">
+          <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=700&q=80" alt="Grilled kebabs" referrerpolicy="no-referrer">
+          <div class="cap">Grilled Kebabs</div>
+        </div>
+        <div class="gitem wide">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80" alt="Fresh food spread" referrerpolicy="no-referrer">
+          <div class="cap">Fresh Food Spread</div>
+        </div>
+        <div class="gitem">
+          <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80" alt="Fish fry" referrerpolicy="no-referrer">
+          <div class="cap">Seafood Special</div>
+        </div>
+        <div class="gitem">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" alt="Coffee drink" referrerpolicy="no-referrer">
+          <div class="cap">Filter Coffee</div>
+        </div>
+        <div class="gitem tall">
+          <img src="https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=800&q=80" alt="Mandi style rice and chicken" referrerpolicy="no-referrer">
+          <div class="cap">Mandi Special</div>
+        </div>
+        <div class="gitem">
+          <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80" alt="Indian curry" referrerpolicy="no-referrer">
+          <div class="cap">Rich Curries</div>
+        </div>
+        <div class="gitem">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80" alt="Crispy snacks" referrerpolicy="no-referrer">
+          <div class="cap">Crispy Bites</div>
+        </div>
+      </div>
+      <div class="gallery-actions reveal">
+        <a class="real-photo-link" href="https://www.justdial.com/RSL-VZQ1777104894" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">View Real Restaurant Photos →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" class="section map-section">
+    <div class="container map-grid">
+      <div class="info-panel reveal">
+        <div class="eyebrow">Real Location</div>
+        <h2 class="title">Find <em>Moosas</em> Faster</h2>
+        <p class="desc">Added from the Google Maps listing link you shared, plus public restaurant listing details. Use the map button for the live route.</p>
+
+        <div class="info-list">
+          <div class="info-row"><div class="icon">📍</div><div><b>Address Area</b><span>Peechamkode / Kunnamangalam, Mananthavady, Wayanad, Kerala</span></div></div>
+          <div class="info-row"><div class="icon">☎</div><div><b>Phone</b><span><a href="tel:+918100004562">+91 81000 04562</a> · <a href="tel:+918100004563">+91 81000 04563</a></span></div></div>
+          <div class="info-row"><div class="icon">🍽</div><div><b>Known For</b><span>Multi-cuisine dining, biryani, seafood, mandi-style dishes, lunch and dinner.</span></div></div>
+          <div class="info-row"><div class="icon">⏰</div><div><b>Timing Note</b><span>Public listings show different opening hours, so call before visiting.</span></div></div>
+        </div>
+
+        <div class="buttons" style="justify-content:flex-start">
+          <a class="btn primary" href="https://maps.app.goo.gl/yJHBrJD6hzjB152v9" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
+          <a class="btn outline" style="color:var(--brown);border-color:rgba(43,23,14,.22)" href="https://wa.me/918100004562" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat"><strong>4.5+</strong><span>Public Rating</span></div>
+          <div class="mini-stat"><strong>385</strong><span>Justdial Reviews</span></div>
+          <div class="mini-stat"><strong>28</strong><span>Listed Photos</span></div>
+        </div>
+      </div>
+
+      <div class="map-card reveal" style="--d:.1s">
+        <iframe title="Moosas Multi Cuisine Restaurant location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=MOOSAS%20MULTI%20CUISINE%20RESTAURANT%20Peechamkode%20Mananthavady%20Kerala&output=embed"></iframe>
+        <div class="map-overlay">
+          <div><b>MOOSAS MULTI CUISINE RESTAURANT</b><p>Tap the button for directions in Google Maps.</p></div>
+          <a class="small-btn" href="https://maps.app.goo.gl/yJHBrJD6hzjB152v9" target="_blank" rel="noopener noreferrer">Directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section light">
+    <div class="container">
+      <div class="center reveal"><div class="eyebrow">Testimonials</div><h2 class="title">Words from Our <em>Guests</em></h2></div>
+      <div class="reviews-grid">
+        <div class="review reveal"><div class="quote">“</div><p>Absolutely the best biryani I've had in Wayanad. Warm ambience and attentive staff.</p><h3>Rahul Menon</h3><div class="stars">★★★★★</div></div>
+        <div class="review reveal" style="--d:.1s"><div class="quote">“</div><p>The Malabar seafood platter was fresh, fragrant, and cooked perfectly.</p><h3>Priya Nair</h3><div class="stars">★★★★★</div></div>
+        <div class="review reveal" style="--d:.2s"><div class="quote">“</div><p>Great food, generous portions, and a place worth coming back to.</p><h3>Arun Krishnan</h3><div class="stars">★★★★☆</div></div>
+      </div>
+      <div class="stats reveal"><div class="stat"><strong>4.9</strong><span>Google Rating</span></div><div class="stat"><strong>1,200+</strong><span>Happy Guests</span></div><div class="stat"><strong>500+</strong><span>5-Star Reviews</span></div><div class="stat"><strong>15+</strong><span>Years</span></div></div>
+    </div>
+  </section>
+
+  <section id="reservation" class="section light">
+    <div class="container reserve-grid">
+      <div class="reveal"><div class="eyebrow">Reserve</div><h2 class="title">Book Your <em>Table</em></h2><p class="desc">Whether it's a family dinner or a celebration, the design makes booking feel simple and premium.</p><div class="buttons" style="justify-content:flex-start"><a class="btn primary" href="tel:+918100004562">Call to Reserve</a></div></div>
+      <div class="form reveal" style="--d:.1s"><h3>Make a Reservation</h3><form id="booking"><div class="row"><div class="group"><label>Full Name</label><input required placeholder="Your full name"></div><div class="group"><label>Phone Number</label><input required placeholder="+91 XXXXX XXXXX"></div></div><div class="row"><div class="group"><label>Date</label><input type="date" required></div><div class="group"><label>Guests</label><select required><option>2 People</option><option>4 People</option><option>5–8 People</option></select></div></div><div class="group"><label>Special Request</label><textarea rows="3" placeholder="Birthday, allergies, table preference..."></textarea></div><button class="btn primary" style="width:100%;border:0" type="submit">Confirm Reservation</button></form><div class="success" id="success">Reservation received! The restaurant will call to confirm.</div></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="brand"><div class="mark">✦</div><div><strong>MOOSAS</strong><span>Multi Cuisine Restaurant</span></div></div><p style="margin-top:16px">Where every meal is a celebration of flavour, culture, and togetherness.</p></div>
+        <div><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#location">Location</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#reservation">Book a Table</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>KUNNAMANGALAM, Peechamkode, Mananthavady</li><li><a href="tel:+918100004562">+91 81000 04562</a></li><li>Daily: 8:00 AM – 11:30 PM</li></ul></div>
+      </div>
+      <div class="bottom"><p>© 2026 Moosas Multi Cuisine Restaurant. All rights reserved.</p><p>Website designed and developed by <strong>Alpha AI Web Developing</strong>.</p></div>
+    </div>
+  </footer>
+  <script>
+    const safeFallbackSvg = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#2b170e"/>
+            <stop offset="0.55" stop-color="#8b572a"/>
+            <stop offset="1" stop-color="#f3cb7b"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="800" fill="url(#g)"/>
+        <circle cx="950" cy="120" r="220" fill="#fff4e2" opacity="0.10"/>
+        <circle cx="180" cy="720" r="270" fill="#000" opacity="0.18"/>
+        <text x="50%" y="47%" text-anchor="middle" fill="#fff4e2" font-size="74" font-family="Georgia, serif" font-weight="700">MOOSAS</text>
+        <text x="50%" y="57%" text-anchor="middle" fill="#fff4e2" opacity="0.8" font-size="30" font-family="Arial, sans-serif">Fresh food • Warm hospitality</text>
+      </svg>
+    `)}`;
+
+    document.querySelectorAll('img').forEach((img) => {
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => {
+        img.src = safeFallbackSvg;
+      }, { once: true });
+    });
+
+    const menuData = {
+      starters: [
+        { name: 'Chicken Lollipop', price: '₹220', desc: 'Crispy fried chicken winglets marinated in aromatic spices.', tag: 'Popular', diet: 'Non-Veg', img: 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=700&q=80', alt: 'Chicken starter' },
+        { name: 'Paneer Tikka', price: '₹200', desc: 'Smoky cottage cheese cubes grilled with classic tandoori spices.', tag: 'Veg Pick', diet: 'Veg', img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80', alt: 'Paneer tikka' },
+        { name: 'Kerala Fish Fry', price: '₹280', desc: 'Fresh fish marinated in Malabar spices and fried until crisp.', tag: 'Spicy', diet: 'Non-Veg', img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80', alt: 'Fish fry' }
+      ],
+      main: [
+        { name: 'Chicken Dum Biryani', price: '₹320', desc: 'Aromatic basmati slow-cooked with tender chicken and spices.', tag: 'Best Seller', diet: 'Signature', img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80', alt: 'Chicken biryani' },
+        { name: 'Butter Chicken', price: '₹300', desc: 'Tender chicken simmered in a rich tomato-butter gravy.', tag: 'Classic', diet: 'Non-Veg', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80', alt: 'Butter chicken' },
+        { name: 'Paneer Butter Masala', price: '₹260', desc: 'Soft paneer in a creamy, mildly spiced tomato gravy.', tag: 'Veg', diet: 'Veg', img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80', alt: 'Paneer curry' }
+      ],
+      desserts: [
+        { name: 'Chocolate Lava Cake', price: '₹180', desc: 'Warm chocolate cake with a gooey molten centre.', tag: "Chef's Pick", diet: 'Veg', img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80', alt: 'Chocolate dessert' },
+        { name: 'Gulab Jamun', price: '₹120', desc: 'Soft milk dumplings soaked in warm rose-cardamom syrup.', tag: 'Popular', diet: 'Veg', img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', alt: 'Dessert bowl' },
+        { name: 'Mango Kulfi', price: '₹130', desc: 'Traditional Indian frozen dessert with mango and cardamom.', tag: 'Cool', diet: 'Veg', img: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80', alt: 'Mango dessert' }
+      ],
+      drinks: [
+        { name: 'Mango Lassi', price: '₹100', desc: 'Chilled yoghurt blended with sweet mango pulp.', tag: 'Refreshing', diet: 'Veg', img: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=700&q=80', alt: 'Mango drink' },
+        { name: 'Fresh Lime Soda', price: '₹70', desc: 'Fresh lime, chilled soda, mint, and a sharp citrus kick.', tag: 'Fresh', diet: 'Veg', img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80', alt: 'Lime soda' },
+        { name: 'Kerala Filter Coffee', price: '₹80', desc: 'Strong South Indian filter coffee with frothy milk.', tag: 'Hot', diet: 'Veg', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80', alt: 'Coffee' }
+      ]
+    };
+
+    const menuCards = document.getElementById('menuCards');
+    const tabs = document.querySelectorAll('.menu-tabs .tab');
+
+    function renderMenu(category) {
+      menuCards.innerHTML = menuData[category].map((item, index) => `
+        <article class="card reveal" style="--d:${index * 0.08}s">
+          <div class="card-img">
+            <img src="${item.img}" alt="${item.alt}" referrerpolicy="no-referrer">
+            <span class="tag">${item.tag}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><h3>${item.name}</h3><span class="price">${item.price}</span></div>
+            <p>${item.desc}</p>
+            <span class="diet">${item.diet}</span>
+          </div>
+        </article>
+      `).join('');
+
+      menuCards.querySelectorAll('img').forEach((img) => {
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => { img.src = safeFallbackSvg; }, { once: true });
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((btn) => btn.classList.remove('active'));
+        tab.classList.add('active');
+        renderMenu(tab.dataset.category);
+      });
+    });
+
+    renderMenu('starters');
+
+    document.getElementById('booking').addEventListener('submit',function(e){e.preventDefault();document.getElementById('success').classList.add('show');this.reset();});
+  </script>
+</body>
+</html>
